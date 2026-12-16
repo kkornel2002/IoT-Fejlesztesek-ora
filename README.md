@@ -1,13 +1,13 @@
-# Okos termosztát – két ESP32 + Raspberry Pi edge + Android app
+# Okos termosztát – 2db ESP32 + Raspberry Pi edge + Android app
 
-Helyi hálózaton működő okos termosztát: egy ESP32 méri a szoba hőmérsékletét és a heti program szerint dönt, egy másik ESP32 kapcsolja a fűtést (SSR/LED), a Raspberry Pi tárolja a programot és a méréseket, egy Android app mutatja az élő állapotot és szerkeszti a programot. A rendszer **internet nélkül** is működik, és ha az edge kiesik, a termosztát a helyben mentett programmal tovább szabályoz.
+Helyi hálózaton működő okos termosztát: egy ESP32 méri a szoba hőmérsékletét és a heti program szerint dönt a változásokról, egy másik ESP32 kapcsolgatja a fűtést (Szilárdtest Relén keresztül amit egy LED demóz), a Raspberry Pi, mint Edge tárolja a programot és a méréseket, egy Android app pedig mutatja az élő állapotot és szerkeszti a programot. A rendszer internethozzáférés nélkül is működik, és ha az edge kiesik, a termosztát a helyben mentett programmal tovább szabályoz. A kezdeti elindulásokhoz szükséges csak az internet az NTP szerver miatt, RTC hiányában.
 
 > IoT Fejlesztések óra féléves projekt – Nyíregyházi Egyetem, Matematika és Informatika Intézet, 2026.
 
 ## Probléma, felhasználók, fő funkció
-- **Probléma:** a fűtés kézi vezérlése pazarló; a hagyományos termosztát programja nehezen szerkeszthető, nincs visszajelzés és napló.
-- **Felhasználók:** a lakás lakói (táblagépről beállítás/megjelenítés), a karbantartó (naplók, állapot).
-- **Fő funkció:** hőmérsékletmérés → heti program + hiszterézis szerinti fűtésvezérlés → élő megjelenítés és szerkesztés az appból, hálózatkimaradás-tűrő módon.
+- **Probléma:** a fűtés kézi vezérlése nem hatékony; a hagyományos termosztát programja nehezen szerkeszthető és nincs visszajelzés és naplózás.
+- **Felhasználók:** a lakás lakói, vagy aki az intézmény fűtését felügyeli.
+- **Fő funkció:** hőmérsékletmérés → heti program + hiszterézis szerinti fűtésvezérlés → élő adatmegjelenítés és naplózás és programszerkesztés az appból, hálózatkimaradás-tűrő módon.
 
 ## Szerző
 | Név | Neptun-kód | GitHub-felhasználónév | Felelősség |
@@ -26,7 +26,7 @@ Helyi hálózaton működő okos termosztát: egy ESP32 méri a szoba hőmérsé
 | F7 | Hálózat/edge kiesése esetén a szabályzás és a naplózás folytatódik, helyreálláskor szinkron | megvalósítva |
 | F8 | Fail-safe: szenzorhiba vagy parancs-kiesés esetén a fűtés KI | megvalósítva |
 | F9 | Az edge automatikus megtalálása az appból (UDP) | megvalósítva |
-| F10 | Hitelesítés / titkosítás | **nincs** (ismert korlát, lásd lent) |
+| F10 | Hitelesítés / titkosítás | **nincs** (ismert korlát, fejlesztésre szorul) |
 
 ## Architektúra
 ![Architektúra](docs/images/architecture.png)
