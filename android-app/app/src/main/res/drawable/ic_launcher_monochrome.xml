@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 270°-os Skálaív -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 35.6,72.4 A 26,26 0 1,1 72.4,72.4"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+
+    <!-- Skála osztásjelzők -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 54,23 L 54,26 M 32,73 L 34,71 M 76,73 L 74,71"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round" />
+
+    <!-- Kör alakú termosztát-tárcsa váz -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 54,36 A 18,18 0 1,0 54,72 A 18,18 0 1,0 54,36"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2" />
+
+    <!-- Stilizált láng motívum -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 54,65 C 47,65 43,59 43,53 C 43,46 50,40 54,35 C 58,40 65,46 65,53 C 65,59 61,65 54,65 Z" />
+</vector>

@@ -1,0 +1,4 @@
+# Az edge.py függőségei. Raspberry Pi OS-en apt-tal is telepíthetők: sudo apt install python3-flask python3-paho-mqtt
+# A kód paho-mqtt 1.x és 2.x ellen is fut; a Flask 3.1.3-mal lett tesztelve.
+Flask>=3.0,<4
+paho-mqtt>=1.6,<3

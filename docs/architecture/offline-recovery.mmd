@@ -1,0 +1,10 @@
+flowchart TB
+  START(["Bekapcsolás"]) --> WAIT["Várakozás<br/>relé KI, armed = 0"]
+  WAIT -->|"edge elérve (MQTT)"| ONLINE["ONLINE<br/>program az edge-től, élő állapot, napló feltöltés nyugtával"]
+  ONLINE -->|"Wi-Fi / broker / edge kiesik"| OFF["OFFLINE (ESP#1)<br/>mentett programmal tovább szabályoz<br/>naplóz LittleFS-be, ESP-NOW parancs a relé nodenak"]
+  OFF -->|"újracsatlakozás"| SYNC["Szinkron<br/>napló feltöltése (40+10 soronként),<br/>törlés csak nyugta után, program letöltése (retained)"]
+  SYNC --> ONLINE
+  ONLINE -->|"DHT22 hiba / érvénytelen érték"| DHTERR["Szenzorhiba<br/>relé KI (fail-safe)"]
+  DHTERR -->|"érvényes mérés"| ONLINE
+  ONLINE -->|"relé node 10 mp-ig nem kap parancsot"| RERR["Relé node fail-safe<br/>SSR KI"]
+  RERR -->|"friss parancs (ESP-NOW vagy MQTT)"| ONLINE

@@ -1,0 +1,22 @@
+flowchart TB
+  NET["Közös Wi-Fi hálózat: a Pixel 9a hotspotja a router (2,4 GHz) – minden eszköz ide csatlakozik"]:::note
+  subgraph FIELD["Terep"]
+    direction LR
+    DHT["DHT22<br/>hőmérséklet, páratartalom"] -->|GPIO4| ESP1["ESP32 #1<br/>termosztát node"]
+    ESP1 <-->|"ESP-NOW<br/>(közvetlen, router nélkül)"| ESP2["ESP32 #2<br/>relé node"]
+    ESP2 -->|GPIO26| SSR["SSR / LED<br/>(fűtés)"]
+  end
+  subgraph EDGE["Edge – Raspberry Pi 3B"]
+    direction LR
+    MQ["Mosquitto<br/>MQTT :1883"] <--> PY["edge.py (Flask)<br/>REST :5000 / UDP :5005"] <--> DB[("SQLite<br/>edge.db")]
+    NTP["chrony<br/>NTP :123"]
+  end
+  APP["Android app<br/>(táblagép)"]
+  ESP1 <-->|MQTT| MQ
+  ESP2 <-->|MQTT| MQ
+  ESP1 -.->|NTP| NTP
+  APP <-->|"HTTP REST"| PY
+  APP -.->|"UDP felderítés"| PY
+  NET ~~~ FIELD
+  NET ~~~ EDGE
+  classDef note fill:#fff,stroke:#999,stroke-dasharray:4 3

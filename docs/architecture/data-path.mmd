@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  participant S as DHT22
+  participant E1 as ESP32 (termosztát node)
+  participant B as Mosquitto
+  participant P as edge.py + SQLite
+  participant A as Android app
+  S->>E1: mérés (2 mp-enként)
+  E1->>E1: LittleFS napló (percenként 1 sor)
+  E1->>B: termosztat/state (2 mp-enként, élő állapot)
+  B->>P: termosztat/state
+  A->>P: GET /api/state (2 mp-enként, ha az app előtérben van)
+  P-->>A: élő hőmérséklet, relé, online/offline
+  E1->>B: termosztat/ingest (max. 40 mérés + 10 ciklus / csomag)
+  B->>P: termosztat/ingest
+  P->>P: mentés SQLite-ba (duplikátum kiszűrve)
+  P->>B: termosztat/ack
+  B->>E1: termosztat/ack
+  E1->>E1: napló sorainak törlése CSAK a nyugta után
+  A->>P: GET /api/readings?since=…
+  P-->>A: előzmények (grafikon)

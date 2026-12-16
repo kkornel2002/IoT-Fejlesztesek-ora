@@ -1,0 +1,44 @@
+# --- titkok és helyi konfiguráció: SOHA ne kerüljön a repositoryba ---
+.env
+.env.*
+!.env.example
+secrets.*
+!secrets.example.*
+config.local.json
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# --- futási adatok ---
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# --- fejlesztői környezet, build ---
+node_modules/
+.vscode/
+.idea/
+.pio/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+
+# --- Android ---
+local.properties
+*.iml
+.gradle/
+android-app/build/
+android-app/app/build/
+android-app/.cxx/
+android-app/captures/
+*.apk
+*.aab
+
+# --- csomagolt kimenetek ---
+*.zip

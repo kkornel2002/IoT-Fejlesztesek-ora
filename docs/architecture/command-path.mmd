@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  participant A as Android app
+  participant P as edge.py + SQLite
+  participant B as Mosquitto
+  participant E1 as ESP32 (termosztát node)
+  participant E2 as ESP32 (relé node)
+  participant R as SSR
+  A->>P: PUT /api/config (program / mód / célhőmérséklet)
+  P->>P: validálás, mentés, version + 1
+  P->>B: termosztat/config (retained, QoS 1)
+  B->>E1: termosztat/config
+  E1->>E1: mentés LittleFS-be, azonnali újraszámolás
+  E1->>B: termosztat/state (visszaigazolás: prog = új verzió)
+  Note over E1,E2: Döntés: a relé BE/KI, ugyanazt a parancsot (azonos seq) két úton küldi
+  E1-->>E2: ESP-NOW csomag
+  E1->>B: termosztat/cmd (JSON)
+  B->>E2: termosztat/cmd
+  E2->>E2: a frissebbet fogadja el, a duplikátumot eldobja
+  E2->>R: GPIO26
+  E2->>B: termosztat/relay (állapotjelentés)
