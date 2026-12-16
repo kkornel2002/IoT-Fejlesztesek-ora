@@ -104,3 +104,6 @@ git ls-files | grep -E "secrets\.h$|\.env$|local\.properties|\.apk$|\.db$"    # 
 
 ## Licenc
 MIT – lásd [`LICENSE`](LICENSE).
+
+## Demó videó
+[Demó a YouTube-on](https://youtu.be/1AlCFSNYljE)
